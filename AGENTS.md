@@ -72,6 +72,8 @@ Maven also generates static OpenAPI HTML documentation from `identity-api.yaml` 
 
 Use validation-oriented commands:
 
+Prefer the committed Maven wrapper (`./mvnw` on Unix or `.\mvnw.cmd` on Windows); CI uses it to share the Docker builder's Maven version.
+
 ```bash
 mvn clean compile
 mvn clean verify
@@ -169,6 +171,7 @@ This repository is structurally stable. Prefer small, focused changes that prese
 * For documentation-only changes, keep README, `docs/user-guide/`, dashboard, Maven site references, workflow paths, and this guide consistent.
 * Do not add speculative abstractions, new frameworks, or machine-specific Codex configuration.
 * Prefer Spring Boot managed dependency versions unless a direct override is clearly justified and verified.
+* Dependency and toolchain maintenance is manual and owner-initiated. Do not add Dependabot, Renovate, scheduled workflows, or recurring version checks.
 
 ## Quality Bar
 

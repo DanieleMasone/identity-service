@@ -18,14 +18,16 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
           cache: maven
 
       - name: Verify with Maven
-        run: mvn -B -ntp clean verify
+        run: |
+          chmod +x mvnw
+          ./mvnw -B -ntp clean verify
 
       - name: Validate reports and documentation sources
         shell: bash
@@ -46,7 +48,7 @@ jobs:
 
       - name: Generate Maven site
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-        run: mvn -B -ntp site
+        run: ./mvnw -B -ntp site
 
       - name: Assemble GitHub Pages artifact
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
