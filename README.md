@@ -8,6 +8,8 @@ Production-style backend service for user identity management, built with Java 2
 
 The project is intentionally compact, but it demonstrates practices expected in a real backend team: contract-first APIs, generated Spring MVC interfaces, layered application boundaries, schema migrations, RFC 7807 errors, integration tests against PostgreSQL, Docker validation, JaCoCo coverage and automated GitHub Pages publication.
 
+This service manages identity records and their API lifecycle; it is not an OAuth2 Authorization Server or Identity Provider.
+
 ## Project Links
 
 | Resource | Link |
@@ -69,10 +71,11 @@ For a Maven development run, start only PostgreSQL and then the application:
 
 ```bash
 docker compose up -d db
-mvn spring-boot:run
+./mvnw spring-boot:run
 ```
 
 The API base URL is `http://localhost:8080/api`.
+On Windows, use `.\mvnw.cmd` in place of `./mvnw`.
 
 ## User Guide
 
@@ -102,7 +105,7 @@ For local setup, Docker usage, testing, coverage, OpenAPI documentation and CI/C
 
 ## Project Status
 
-Feature-complete within the documented v1/v2 identity-management scope. The standard acceptance gate is `mvn clean verify`, with Docker image and Compose validation in CI.
+Feature-complete within the documented v1/v2 identity-management scope. The standard acceptance gate is `./mvnw clean verify`, with Docker image and Compose validation in CI.
 
 ## License
 

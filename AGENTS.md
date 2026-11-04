@@ -75,11 +75,11 @@ Use validation-oriented commands:
 Prefer the committed Maven wrapper (`./mvnw` on Unix or `.\mvnw.cmd` on Windows); CI uses it to share the Docker builder's Maven version.
 
 ```bash
-mvn clean compile
-mvn clean verify
+./mvnw clean compile
+./mvnw clean verify
 ```
 
-`mvn clean verify` runs unit tests, web-layer tests, Testcontainers integration tests, packaging, and JaCoCo report generation. Docker must be running for integration tests.
+`./mvnw clean verify` runs unit tests, web-layer tests, Testcontainers integration tests, packaging, and JaCoCo report generation. Docker must be running for integration tests.
 
 Avoid recommending skipped-test flows as normal validation. If a skip is needed for a narrow local experiment, explain why.
 
@@ -95,7 +95,7 @@ Start only PostgreSQL for local Maven runs:
 
 ```bash
 docker compose up -d db
-mvn spring-boot:run
+./mvnw spring-boot:run
 ```
 
 The application expects:
@@ -116,7 +116,7 @@ http://localhost:8080/api/swagger-ui.html
 Generate coverage with:
 
 ```bash
-mvn clean verify
+./mvnw clean verify
 ```
 
 Local reports:
@@ -131,7 +131,7 @@ Generated OpenAPI classes and generated MapStruct implementations are excluded f
 Generate the Maven documentation site after verification with:
 
 ```bash
-mvn site
+./mvnw site
 ```
 
 Documentation ownership and public paths are:
@@ -165,13 +165,14 @@ This repository is structurally stable. Prefer small, focused changes that prese
 
 `README.md` is the concise repository entry point, the dashboard is the public landing page, and detailed setup, runtime, testing, reporting, and troubleshooting instructions live in the HTML pages under `docs/user-guide/`.
 
-* For backend behavior changes, update or add tests and run `mvn clean verify`.
+* For backend behavior changes, update or add tests and run `./mvnw clean verify`.
 * For API behavior changes, update `src/main/resources/openapi/identity-api.yaml` first, then implementation, tests, README, user guide, and dashboard links if affected.
 * For Docker changes, run `docker compose config` and, when feasible, `docker compose up --build`.
 * For documentation-only changes, keep README, `docs/user-guide/`, dashboard, Maven site references, workflow paths, and this guide consistent.
 * Do not add speculative abstractions, new frameworks, or machine-specific Codex configuration.
 * Prefer Spring Boot managed dependency versions unless a direct override is clearly justified and verified.
 * Dependency and toolchain maintenance is manual and owner-initiated. Do not add Dependabot, Renovate, scheduled workflows, or recurring version checks.
+* Contract-changing PRs run pinned oasdiff against the exact PR base SHA. Preserve existing versioned operations and consumer compatibility; the policy is documented in the User Guide CI/CD page.
 
 ## Quality Bar
 

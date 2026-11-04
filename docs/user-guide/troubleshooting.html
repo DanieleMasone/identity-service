@@ -61,7 +61,7 @@ docker compose logs db</code></pre>
             <h2>Tests and migrations</h2>
             <h3>Testcontainers startup failure</h3>
             <p>Confirm the Docker daemon is reachable, allow the first PostgreSQL image pull to finish, and inspect <code>target/failsafe-reports</code>. Run Maven with stack traces when more context is needed:</p>
-            <pre class="command-block"><code>mvn -e clean verify</code></pre>
+            <pre class="command-block"><code>./mvnw -e clean verify</code></pre>
             <p>Do not point integration tests at a local PostgreSQL instance; the suite is designed to own its container lifecycle.</p>
 
             <h3>Flyway validation failure</h3>
@@ -75,15 +75,15 @@ docker compose up --build</code></pre>
             <h2>Generated sources and stale builds</h2>
             <h3>Generated OpenAPI classes are missing</h3>
             <p>Run the lifecycle phase that owns source generation:</p>
-            <pre class="command-block"><code>mvn clean compile</code></pre>
+            <pre class="command-block"><code>./mvnw clean compile</code></pre>
             <p>Confirm output exists under <code>target/generated-sources/openapi</code>. Do not copy generated classes into <code>src/main/java</code>.</p>
 
             <h3>MapStruct implementation is missing</h3>
-            <p>Use JDK 21 and run <code>mvn clean compile</code>. The implementation should appear under <code>target/generated-sources/annotations</code>. If the command succeeds but the IDE still reports an error, reload the Maven project so generated source roots are recognized.</p>
+            <p>Use JDK 21 and run <code>./mvnw clean compile</code>. The implementation should appear under <code>target/generated-sources/annotations</code>. If the command succeeds but the IDE still reports an error, reload the Maven project so generated source roots are recognized.</p>
 
             <h3>Stale Maven output causes inconsistent behavior</h3>
             <p>Remove old generated output through the normal clean lifecycle and rerun the full gate:</p>
-            <pre class="command-block"><code>mvn clean verify</code></pre>
+            <pre class="command-block"><code>./mvnw clean verify</code></pre>
             <p>Never repair files under <code>target/</code> manually; the next clean build will replace them.</p>
           </section>
 
@@ -96,8 +96,8 @@ docker compose up --build</code></pre>
 
             <h3>Generated OpenAPI or Maven site is missing locally</h3>
             <p>Generate contract documentation during verification, then the Maven site:</p>
-            <pre class="command-block"><code>mvn clean verify
-mvn site</code></pre>
+            <pre class="command-block"><code>./mvnw clean verify
+./mvnw site</code></pre>
             <p>Check <code>target/openapi-docs/index.html</code> and <code>target/site/index.html</code>.</p>
 
             <h3>GitHub Pages links are not updated</h3>

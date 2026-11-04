@@ -65,12 +65,12 @@
             <p>Confirm the active toolchain before the first build:</p>
             <div class="command-set">
               <pre class="command-block"><code>java -version
-mvn -version
+./mvnw -version
 docker version
 docker compose version</code></pre>
             </div>
             <div class="callout">
-              <p>Prefer the committed wrapper: replace <code>mvn</code> with <code>./mvnw</code> on Unix-like systems or <code>.\mvnw.cmd</code> on Windows. It selects Maven 3.10.0, matching CI and the Docker builder.</p>
+              <p>Examples use <code>./mvnw</code> on Unix-like systems; on Windows use <code>.\mvnw.cmd</code> with the same arguments. The committed wrapper selects Maven 3.10.0, matching CI and the Docker builder. On Unix, run <code>chmod +x mvnw</code> once if the executable permission is missing.</p>
             </div>
           </section>
 
@@ -109,7 +109,7 @@ cd identity-service</code></pre>
             <p>Start PostgreSQL first, then launch the application in a second terminal:</p>
             <div class="command-set">
               <pre class="command-block"><code>docker compose up -d db</code></pre>
-              <pre class="command-block"><code>mvn spring-boot:run</code></pre>
+              <pre class="command-block"><code>./mvnw spring-boot:run</code></pre>
             </div>
             <p>Flyway applies pending migrations during startup and Hibernate validates the resulting schema. The application listens on <code>http://localhost:8080/api</code>.</p>
           </section>

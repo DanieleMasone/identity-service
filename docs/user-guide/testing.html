@@ -41,7 +41,7 @@
         <article class="guide-content">
           <section>
             <h2>Primary validation command</h2>
-            <pre class="command-block"><code>mvn clean verify</code></pre>
+            <pre class="command-block"><code>./mvnw clean verify</code></pre>
             <p>This command regenerates OpenAPI and MapStruct sources, compiles the application, runs unit and web-layer tests, executes PostgreSQL integration tests through Maven Failsafe, packages the service, and generates JaCoCo reports.</p>
             <div class="callout warning"><p>Docker must be running before verification because the integration suite starts a real PostgreSQL container. Skipped-test commands are not the standard validation path.</p></div>
           </section>

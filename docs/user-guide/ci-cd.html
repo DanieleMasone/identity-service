@@ -63,6 +63,13 @@
           </section>
 
           <section>
+            <h2>OpenAPI compatibility policy</h2>
+            <p>Contract-changing pull requests run oasdiff 1.35.0, verified by SHA-256, against the contract at the exact PR base commit. Unchanged contracts skip the tool; pushes retain the normal verification and publication flow.</p>
+            <p>The gate fails on oasdiff error-level incompatibilities: removed operations or response properties, new required request fields, tighter accepted request constraints, removed accepted enum values, and incompatible types. The policy in <code>.github/oasdiff-levels.txt</code> also protects optional response properties from removal. Warnings remain visible without failing the build. Additive operations and optional request fields are allowed when existing clients remain compatible.</p>
+            <p>Preserve existing v1/v2 operations when introducing another API version. A version-label change alone does not authorize breaking existing paths. The CLI processes repository files locally without uploading contracts or requiring an account.</p>
+          </section>
+
+          <section>
             <h2>Pages assembly and deployment</h2>
             <p>After verification succeeds on <code>master</code>, Maven generates the technical site and CI assembles an ignored <code>pages/</code> staging directory:</p>
             <pre class="command-block"><code>pages/
@@ -91,7 +98,7 @@
               </tbody>
             </table></div>
             <p>Generate the Maven site locally after verification:</p>
-            <pre class="command-block"><code>mvn site</code></pre>
+            <pre class="command-block"><code>./mvnw site</code></pre>
           </section>
 
           <section>

@@ -29,6 +29,25 @@ jobs:
           chmod +x mvnw
           ./mvnw -B -ntp clean verify
 
+      - name: Check OpenAPI backward compatibility
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          contract=src/main/resources/openapi/identity-api.yaml
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          git show "$BASE_SHA:$contract" > "$RUNNER_TEMP/identity-api-base.yaml"
+          if cmp -s "$RUNNER_TEMP/identity-api-base.yaml" "$contract"; then
+            echo "OpenAPI contract unchanged."
+            exit 0
+          fi
+          archive=oasdiff_1.35.0_linux_amd64.tar.gz
+          curl --fail --location --retry 3 "https://github.com/oasdiff/oasdiff/releases/download/v1.35.0/$archive" -o "$RUNNER_TEMP/$archive"
+          echo "a8023002fcb2eaa7f5758148a9303cb63d33b939886df312268bc0fc7b939140  $RUNNER_TEMP/$archive" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" oasdiff
+          "$RUNNER_TEMP/oasdiff" breaking "$RUNNER_TEMP/identity-api-base.yaml" "$contract" --fail-on ERR --allow-external-refs=false --severity-levels .github/oasdiff-levels.txt
+
       - name: Validate reports and documentation sources
         shell: bash
         run: |
