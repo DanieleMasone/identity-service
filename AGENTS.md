@@ -173,6 +173,7 @@ This repository is structurally stable. Prefer small, focused changes that prese
 * Prefer Spring Boot managed dependency versions unless a direct override is clearly justified and verified.
 * Dependency and toolchain maintenance is manual and owner-initiated. Do not add Dependabot, Renovate, scheduled workflows, or recurring version checks.
 * Contract-changing PRs run pinned oasdiff against the exact PR base SHA. Preserve existing versioned operations and consumer compatibility; the policy is documented in the User Guide CI/CD page.
+* The dedicated CodeQL workflow uses a manual Maven compile to include generated Java sources. Keep GitHub's CodeQL default setup off while this workflow is in use, and update its pinned action revisions manually.
 
 ## Quality Bar
 

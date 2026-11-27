@@ -36,7 +36,7 @@ This service manages identity records and their API lifecycle; it is not an OAut
 * Unit, web-layer, repository and Testcontainers integration tests
 * Maven JaCoCo XML and HTML coverage reports
 * Docker Compose startup for PostgreSQL and the Spring Boot application
-* GitHub Actions verification, Docker validation and Pages deployment
+* GitHub Actions verification, Docker validation, CodeQL analysis and Pages deployment
 
 ## Architecture Overview
 

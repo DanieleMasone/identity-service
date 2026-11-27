@@ -16,7 +16,7 @@ published under `/maven-site/`.
 * BCrypt password hashing and soft deletes
 * RFC 7807 `ProblemDetail` error responses
 * Unit, web-layer, repository and Testcontainers integration tests
-* Docker Compose support and GitHub Actions CI/CD
+* Docker Compose support, GitHub Actions CI/CD, and CodeQL analysis
 * JaCoCo coverage generated during Maven verification
 
 ## Generated Documentation
