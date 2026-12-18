@@ -75,8 +75,8 @@
           <p class="eyebrow">Architecture</p>
           <h2>Layered backend boundaries</h2>
           <p>
-            The API contract is generated from OpenAPI, while domain and persistence logic stay
-            in handwritten Spring components.
+            The OpenAPI contract generates Spring MVC interfaces and DTOs. Services coordinate
+            business behavior, and Spring Data repositories persist the JPA domain model.
           </p>
         </div>
         <div class="system-diagram" aria-label="Identity Service architecture diagram">
@@ -85,8 +85,7 @@
             <article><span>OpenAPI Contract</span><small>identity-api.yaml</small></article>
             <article><span>Controller Layer</span><small>generated interfaces implemented by Spring MVC adapters</small></article>
             <article><span>Service Layer</span><small>business rules, password hashing, soft deletes</small></article>
-            <article><span>Domain Layer</span><small>User aggregate and lifecycle state</small></article>
-            <article><span>Repository Layer</span><small>Spring Data JPA</small></article>
+            <article><span>Repository Layer</span><small>Spring Data JPA repositories for the User entity</small></article>
             <article><span>PostgreSQL</span><small>runtime database</small></article>
           </div>
           <div class="support-flow" aria-label="Supporting engineering practices">
@@ -148,12 +147,13 @@
           <p class="eyebrow">Testing and CI</p>
           <h2>Verification-first pipeline</h2>
           <p>
-            The main Maven gate is <code>./mvnw clean verify</code>. It runs unit tests, web-layer tests,
-            Testcontainers integration tests, packaging, and JaCoCo report generation.
+            The main Maven gate is <code>./mvnw clean verify</code>. It runs unit, web-layer, architecture,
+            and Testcontainers integration tests, packages the app, and generates JaCoCo reports.
           </p>
         </div>
         <div class="checklist">
           <p>Service-layer behavior</p>
+          <p><a href="user-guide/testing.html#architecture-tests">Package boundaries in compiled application code</a></p>
           <p>Repository constraints against PostgreSQL</p>
           <p>Versioned create, read, update, and soft-delete flows</p>
           <p>Error and validation scenarios</p>
