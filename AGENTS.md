@@ -10,11 +10,8 @@ The service follows a small layered architecture:
 
 ```text
 Client/API Consumer
-  -> OpenAPI contract
-  -> generated Spring MVC interface
-  -> controller
+  -> controller implementing the generated Spring MVC interface
   -> service
-  -> domain model
   -> repository
   -> PostgreSQL
 ```
@@ -25,7 +22,8 @@ Supporting concerns:
 * MapStruct owns API/domain mapping implementations.
 * Spring MVC controllers stay thin and delegate to services.
 * Business rules live in `service`.
-* Persistence logic stays behind Spring Data repositories.
+* Services use generated DTOs, MapStruct mappers and the domain model. Service support uses repositories and infrastructure exceptions.
+* The domain is persistence-aware. `User` is a JPA entity with Lombok-generated members, and `UserRepository` is a Spring Data repository for that entity.
 * RFC 7807 error translation is centralized in `GlobalExceptionHandler`.
 
 ## Package Structure
@@ -44,6 +42,7 @@ src/main/resources
   db/migration          Flyway SQL migrations
 
 src/test/java
+  architecture          Direct package dependency checks on production bytecode
   controller            Web-layer tests with MockMvc
   service               Unit tests for business behavior
   integration           Testcontainers PostgreSQL integration tests
@@ -79,7 +78,7 @@ Prefer the committed Maven wrapper (`./mvnw` on Unix or `.\mvnw.cmd` on Windows)
 ./mvnw clean verify
 ```
 
-`./mvnw clean verify` runs unit tests, web-layer tests, Testcontainers integration tests, packaging, and JaCoCo report generation. Docker must be running for integration tests.
+`./mvnw clean verify` runs unit tests, web-layer tests, architecture tests, Testcontainers integration tests, packaging, and JaCoCo report generation. Docker must be running for integration tests.
 
 Avoid recommending skipped-test flows as normal validation. If a skip is needed for a narrow local experiment, explain why.
 
@@ -158,6 +157,10 @@ Keep tests meaningful and behavior-focused:
 * service tests should verify business rules such as duplicate email checks, password hashing, updates, and soft deletes
 * repository and integration tests should use real PostgreSQL through Testcontainers
 * avoid empty context-load tests and tests without assertions
+
+`IdentityArchitectureTest` runs under Surefire during `test`. It imports the application class output, including OpenAPI interfaces and DTOs, `UserMapperImpl`, and Lombok-generated members. Enterprise Architecture Rules 1.0.0 and its transitive ArchUnit core dependency are test-scoped and absent from the executable JAR. Maintain the dependency manually.
+
+The rules check direct bytecode dependencies. Controllers cannot depend on repositories. Domain models and repositories cannot depend on API, service, or infrastructure packages. Domain models cannot depend on repositories. Mappers cannot depend on controllers, services, or repositories. Repository-to-model dependencies and JPA, Spring Data, and Lombok usage are part of the design.
 
 ## Codex Workflow
 

@@ -68,12 +68,14 @@ GitHub Pages is static and does not host the running backend API.
 
 ## Local Verification
 
-Generate OpenAPI sources, MapStruct implementations, tests, package output and
-JaCoCo coverage:
+Generate OpenAPI sources and MapStruct implementations, run tests, package the
+application, and generate JaCoCo coverage.
 
 ```bash
 ./mvnw clean verify
 ```
+
+Surefire checks direct package dependencies using compiled production classes, including OpenAPI and MapStruct output. The checks preserve a persistence-aware domain with JPA entities and Spring Data repositories. Enterprise Architecture Rules 1.0.0 is a manually maintained test dependency and is absent from the packaged application. [Architecture test policies and import scope](../user-guide/testing.html#architecture-tests)
 
 Generate this Maven site after verification:
 

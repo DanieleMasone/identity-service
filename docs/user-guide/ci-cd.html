@@ -53,13 +53,14 @@
             <h2>Verification job</h2>
             <ol>
               <li>Check out the repository and configure Temurin Java 21 with Maven dependency caching.</li>
-              <li>Run <code>./mvnw -B -ntp clean verify</code> with the committed Maven version, including unit and Testcontainers integration tests.</li>
+              <li>Run <code>./mvnw -B -ntp clean verify</code> with the committed Maven version, including unit, web-layer, architecture, and Testcontainers integration tests.</li>
               <li>Validate that JaCoCo and generated OpenAPI reports exist.</li>
               <li>Validate the source User Guide pages required by the Pages artifact.</li>
               <li>Run <code>docker compose config</code>.</li>
               <li>Run <code>docker compose build app</code>.</li>
             </ol>
             <p>Any compilation, test, report-generation, documentation-source, Compose, or image-build failure stops the workflow.</p>
+            <p>Surefire checks application package boundaries during the existing test phase. The architecture dependency is test-scoped and maintained manually. <a href="testing.html#architecture-tests">Architecture test policies and import scope</a></p>
           </section>
 
           <section>

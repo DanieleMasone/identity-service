@@ -44,11 +44,16 @@ This service manages identity records and their API lifecycle; it is not an OAut
 flowchart TD
     consumer["Client / API Consumer"] --> contract["OpenAPI Contract<br/>identity-api.yaml"]
     contract --> generated["Generated MVC Interfaces & DTOs<br/>target/generated-sources/openapi"]
-    generated --> controller["Controller Layer<br/>UsersV1Controller / UsersV2Controller"]
+    consumer --> controller["Controller Layer<br/>UsersV1Controller / UsersV2Controller"]
+    controller --> generated
     controller --> service["Service Layer<br/>UserServiceV1 / UserServiceV2"]
+    service --> generated
     service --> mapper["MapStruct Mapper<br/>API models to domain"]
-    mapper --> domain["Domain Layer<br/>User aggregate"]
-    domain --> repository["Repository Layer<br/>Spring Data JPA"]
+    mapper --> generated
+    mapper --> domain["Domain Layer<br/>JPA User entity"]
+    service --> domain
+    service --> repository["Repository Layer<br/>Spring Data JPA"]
+    repository --> domain
     repository --> postgres["PostgreSQL"]
 
     flyway["Flyway migrations"] --> postgres
@@ -106,6 +111,8 @@ For local setup, Docker usage, testing, coverage, OpenAPI documentation and CI/C
 ## Project Status
 
 Feature-complete within the documented v1/v2 identity-management scope. The standard acceptance gate is `./mvnw clean verify`, with Docker image and Compose validation in CI.
+
+Maven also checks compiled package dependencies to keep persistence access behind services and preserve the boundaries around the JPA domain and DTO mapping. Enterprise Architecture Rules 1.0.0 runs only in tests. [Architecture tests in the User Guide](https://danielemasone.github.io/identity-service/user-guide/testing.html#architecture-tests)
 
 ## License
 
